@@ -24,7 +24,16 @@ export function validateImage(file: File): ImageValidationResult {
   return { valid: true };
 }
 
+/**
+ * Convert an image file to a base64 data URL.
+ * Using a data URL (instead of a blob: URL) ensures html2canvas can read
+ * the pixel data without hitting CORS / taint-canvas restrictions.
+ */
 export async function processImage(file: File): Promise<string> {
-  // Placeholder image processing function (returns object URL or base64 preview)
-  return URL.createObjectURL(file);
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error("Failed to read image file."));
+    reader.readAsDataURL(file);
+  });
 }

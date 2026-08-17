@@ -1,6 +1,10 @@
 export type Mode = "roast" | "vibe";
 
-export type StoryTemplate = string;
+export type StoryTemplate =
+  | "Default"
+  | "Kasavu Gold"
+  | "Floral Pookalam"
+  | "Onam Classic";
 
 export interface GenerationResult {
   success: boolean;

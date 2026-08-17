@@ -10,7 +10,7 @@ import LoadingState from "@/components/LoadingState";
 import ResultSection from "@/components/ResultSection";
 import StorySection from "@/components/StorySection";
 import Footer from "@/components/Footer";
-import { AppState, Mode } from "@/types";
+import { AppState, Mode, StoryTemplate } from "@/types";
 import { processImage } from "@/lib/image";
 
 export default function Home() {
@@ -38,9 +38,7 @@ export default function Home() {
   };
 
   const handleRemovePhoto = () => {
-    if (state.previewUrl) {
-      URL.revokeObjectURL(state.previewUrl);
-    }
+    // previewUrl is a base64 data URL — no blob to revoke
     setState({
       image: null,
       previewUrl: null,
@@ -95,8 +93,15 @@ export default function Home() {
   };
 
   const handleChangeStyle = () => {
-    const templates = ["Default", "Kasavu Gold", "Floral Pookalam", "Onam Classic"];
-    const currentIndex = templates.indexOf(state.selectedTemplate || "Default");
+    const templates: StoryTemplate[] = [
+      "Default",
+      "Kasavu Gold",
+      "Floral Pookalam",
+      "Onam Classic",
+    ];
+    const currentIndex = templates.indexOf(
+      (state.selectedTemplate as StoryTemplate) || "Default"
+    );
     const nextTemplate = templates[(currentIndex + 1) % templates.length];
     setState((prev) => ({
       ...prev,
