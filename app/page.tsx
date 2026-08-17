@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import PhotoUploader from "@/components/PhotoUploader";
 import PhotoPreview from "@/components/PhotoPreview";
 import ModeSelector from "@/components/ModeSelector";
-import LoadingState from "@/components/LoadingState";
 import ResultSection from "@/components/ResultSection";
 import StorySection from "@/components/StorySection";
 import Footer from "@/components/Footer";
@@ -14,6 +14,7 @@ import { AppState, Mode } from "@/types";
 import { processImage } from "@/lib/image";
 
 export default function Home() {
+  const router = useRouter();
   const [state, setState] = useState<AppState>({
     image: null,
     previewUrl: null,
@@ -65,11 +66,23 @@ export default function Home() {
       // Call placeholder API route
       const response = await fetch(`/api/${mode}`, { method: "POST" });
       const data = await response.json();
+      const result = data.result || "Placeholder generation complete.";
+
+      // Save to sessionStorage and navigate to results page
+      sessionStorage.setItem(
+        "onam_result",
+        JSON.stringify({
+          previewUrl: state.previewUrl,
+          result,
+          mode,
+        })
+      );
+      router.push("/results");
 
       setState((prev) => ({
         ...prev,
         loading: false,
-        result: data.result || "Placeholder generation complete.",
+        result,
       }));
     } catch (err) {
       console.error("API error:", err);
@@ -130,30 +143,6 @@ export default function Home() {
             selectedMode={state.mode}
             loading={state.loading}
             onSelectMode={handleSelectMode}
-          />
-        )}
-
-        {/* 6. LoadingState */}
-        {state.loading && <LoadingState mode={state.mode} />}
-
-        {/* 7. ResultSection */}
-        {state.result && !state.loading && (
-          <ResultSection
-            result={state.result}
-            mode={state.mode}
-            onRegenerate={handleRegenerate}
-            onCreateStory={handleCreateStory}
-          />
-        )}
-
-        {/* 8. StorySection */}
-        {state.showStory && (
-          <StorySection
-            previewUrl={state.previewUrl}
-            result={state.result}
-            mode={state.mode}
-            selectedTemplate={state.selectedTemplate}
-            onChangeStyle={handleChangeStyle}
           />
         )}
       </div>
