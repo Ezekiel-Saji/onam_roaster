@@ -16,99 +16,90 @@ interface StorySectionProps {
   onShare?: () => void;
 }
 
-// ── Bright & Vibrant Decorative Motifs (Matching reference design) ──────────
+// ── Subtle, Elegant Kasavu Gold & Onam Floral Motifs ────────────────────────
 
-/** Tall graceful lotus stem with stacked bright magenta lotus blossoms & green vines */
-function LotusVineBranch({
-  height = 360,
+/** Delicate Corner Pookalam Mandala (Kasavu Gold & Sage Green Geometry) */
+function CornerPookalamMandala({
+  size = 180,
   flip = false,
+  bottom = false,
 }: {
-  height?: number;
+  size?: number;
   flip?: boolean;
+  bottom?: boolean;
 }) {
+  const transform = `${flip ? "scaleX(-1) " : ""}${bottom ? "scaleY(-1)" : ""}`;
   return (
     <svg
-      width={120}
-      height={height}
-      viewBox="0 0 120 360"
+      width={size}
+      height={size}
+      viewBox="0 0 200 200"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       style={{
         display: "block",
-        transform: flip ? "scaleX(-1)" : undefined,
-        filter: "drop-shadow(0 4px 10px rgba(233,30,99,0.18))",
+        transform: transform || undefined,
+        opacity: 0.55,
       }}
     >
-      {/* Graceful curved green vine stem */}
-      <path
-        d="M60 360 C50 280 85 240 65 170 C45 100 80 50 65 10"
-        stroke="#4CAF50"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        fill="none"
-      />
-      {/* Secondary vine curl */}
-      <path
-        d="M65 170 C90 140 105 100 90 70"
-        stroke="#66BB6A"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M58 270 C30 250 18 210 32 180"
-        stroke="#81C784"
-        strokeWidth="2"
-        strokeLinecap="round"
-        fill="none"
-      />
+      {/* Concentric pookalam circles */}
+      <circle cx="0" cy="0" r="190" stroke="#D8BC6D" strokeWidth="1.5" strokeDasharray="4 6" />
+      <circle cx="0" cy="0" r="160" stroke="#9FB873" strokeWidth="1.8" />
+      <circle cx="0" cy="0" r="130" stroke="#D8BC6D" strokeWidth="2.5" />
+      <circle cx="0" cy="0" r="95" stroke="#E5A93C" strokeWidth="1.5" strokeDasharray="3 3" />
+      <circle cx="0" cy="0" r="60" stroke="#9FB873" strokeWidth="2" fill="#FAF4E4" fillOpacity="0.4" />
 
-      {/* Top Lotus Blossom (Bright Magenta/Fuchsia) */}
-      <g transform="translate(65, 30)">
-        {/* Outer petals */}
-        <path d="M0 0 C-22 -10 -25 -32 0 -45 C25 -32 22 -10 0 0Z" fill="#D81B60" />
-        <path d="M0 0 C-30 -18 -35 -40 -12 -50 C2 -42 0 -15 0 0Z" fill="#E91E63" />
-        <path d="M0 0 C30 -18 35 -40 12 -50 C-2 -42 0 -15 0 0Z" fill="#E91E63" />
-        {/* Mid petals */}
-        <path d="M0 0 C-16 -12 -20 -38 0 -48 C20 -38 16 -12 0 0Z" fill="#FF2D78" />
-        {/* Inner glow / petal */}
-        <path d="M0 0 C-8 -10 -10 -30 0 -40 C10 -30 8 -10 0 0Z" fill="#FF6097" />
-        <circle cx="0" cy="-6" r="4.5" fill="#FFD600" />
-      </g>
+      {/* Radiating floral petals along the outer arc */}
+      {[15, 30, 45, 60, 75].map((angle, i) => {
+        const rad = (angle * Math.PI) / 180;
+        const cx = 130 * Math.cos(rad);
+        const cy = 130 * Math.sin(rad);
+        return (
+          <ellipse
+            key={i}
+            cx={cx}
+            cy={cy}
+            rx="7"
+            ry="14"
+            fill={i % 2 === 0 ? "#F59E0B" : "#FBBF24"}
+            opacity="0.75"
+            transform={`rotate(${angle} ${cx} ${cy})`}
+          />
+        );
+      })}
 
-      {/* Middle Lotus Blossom */}
-      <g transform="translate(68, 150)">
-        <path d="M0 0 C-20 -8 -22 -28 0 -40 C22 -28 20 -8 0 0Z" fill="#D81B60" />
-        <path d="M0 0 C-26 -15 -30 -35 -10 -44 C2 -36 0 -12 0 0Z" fill="#E91E63" />
-        <path d="M0 0 C26 -15 30 -35 10 -44 C-2 -36 0 -12 0 0Z" fill="#E91E63" />
-        <path d="M0 0 C-14 -10 -18 -32 0 -42 C18 -32 14 -10 0 0Z" fill="#FF2D78" />
-        <path d="M0 0 C-7 -8 -8 -24 0 -34 C8 -24 7 -8 0 0Z" fill="#FF6097" />
-        <circle cx="0" cy="-5" r="4" fill="#FFD600" />
-      </g>
-
-      {/* Lower Lotus Blossom */}
-      <g transform="translate(60, 270)">
-        <path d="M0 0 C-22 -10 -24 -30 0 -42 C24 -30 22 -10 0 0Z" fill="#C2185B" />
-        <path d="M0 0 C-28 -16 -32 -38 -12 -46 C2 -38 0 -14 0 0Z" fill="#E91E63" />
-        <path d="M0 0 C28 -16 32 -38 12 -46 C-2 -38 0 -14 0 0Z" fill="#E91E63" />
-        <path d="M0 0 C-15 -10 -18 -34 0 -44 C18 -34 15 -10 0 0Z" fill="#FF2D78" />
-        <circle cx="0" cy="-5" r="4" fill="#FFD600" />
-      </g>
+      {[22.5, 37.5, 52.5, 67.5].map((angle, i) => {
+        const rad = (angle * Math.PI) / 180;
+        const cx = 160 * Math.cos(rad);
+        const cy = 160 * Math.sin(rad);
+        return (
+          <circle
+            key={`dot-${i}`}
+            cx={cx}
+            cy={cy}
+            r="4.5"
+            fill={i % 2 === 0 ? "#9FB873" : "#F472B6"}
+            opacity="0.8"
+          />
+        );
+      })}
     </svg>
   );
 }
 
-/** Bright 5-Petal Flower Motif (Bright Yellow or Pink) */
-function BrightFlower({
-  size = 32,
-  color = "#FFC107",
-  centerColor = "#D81B60",
+/** Layered Golden Marigold (Chendumalli) */
+function MarigoldFlower({
+  size = 36,
+  color = "#F59E0B",
+  innerColor = "#D97706",
 }: {
   size?: number;
   color?: string;
-  centerColor?: string;
+  innerColor?: string;
 }) {
-  const petals = [0, 72, 144, 216, 288];
+  const outerPetals = [0, 45, 90, 135, 180, 225, 270, 315];
+  const innerPetals = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5];
+
   return (
     <svg
       width={size}
@@ -116,48 +107,102 @@ function BrightFlower({
       viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ display: "block", filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.12))" }}
+      style={{
+        display: "block",
+        filter: "drop-shadow(0 3px 6px rgba(217,119,6,0.20))",
+      }}
     >
-      {petals.map((ang, idx) => (
+      {/* Outer petal ring */}
+      {outerPetals.map((ang, idx) => (
         <circle
-          key={idx}
+          key={`out-${idx}`}
           cx="20"
-          cy="10"
-          r="7.5"
+          cy="9"
+          r="6.5"
           fill={color}
           transform={`rotate(${ang} 20 20)`}
         />
       ))}
-      <circle cx="20" cy="20" r="5.5" fill={centerColor} />
-      <circle cx="20" cy="20" r="2.5" fill="#FFFFFF" opacity="0.8" />
+      {/* Inner petal ring */}
+      {innerPetals.map((ang, idx) => (
+        <circle
+          key={`in-${idx}`}
+          cx="20"
+          cy="12"
+          r="5.5"
+          fill={innerColor}
+          transform={`rotate(${ang} 20 20)`}
+        />
+      ))}
+      {/* Flower core */}
+      <circle cx="20" cy="20" r="5" fill="#B45309" />
+      <circle cx="20" cy="20" r="2.5" fill="#FEF3C7" opacity="0.9" />
     </svg>
   );
 }
 
-/** Bright Star Accent */
-function BrightStar({
-  size = 20,
-  color = "#FFB300",
+/** Soft Jasmine Floral Accent (Mulla Poo cluster) */
+function JasmineCluster({
+  size = 28,
 }: {
   size?: number;
-  color?: string;
 }) {
-  const pts = Array.from({ length: 8 }, (_, i) => {
-    const ang = (i * 45 - 90) * (Math.PI / 180);
-    const r = i % 2 === 0 ? 12 : 5;
-    return `${14 + r * Math.cos(ang)},${14 + r * Math.sin(ang)}`;
-  }).join(" ");
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 28 28"
+      viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ display: "block", filter: "drop-shadow(0 2px 4px rgba(255,179,0,0.3))" }}
+      style={{ display: "block", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.06))" }}
     >
-      <polygon points={pts} fill={color} />
-      <circle cx="14" cy="14" r="2.5" fill="#FFFFFF" opacity="0.9" />
+      {/* 5 Ivory star petals */}
+      {[0, 72, 144, 216, 288].map((ang, idx) => (
+        <ellipse
+          key={idx}
+          cx="16"
+          cy="7"
+          rx="4"
+          ry="7"
+          fill="#FFFDF5"
+          stroke="#E5D9B6"
+          strokeWidth="0.8"
+          transform={`rotate(${ang} 16 16)`}
+        />
+      ))}
+      <circle cx="16" cy="16" r="3.5" fill="#F59E0B" />
+    </svg>
+  );
+}
+
+/** Gentle Floating Petal */
+function SoftPetal({
+  size = 18,
+  color = "#F472B6",
+  angle = 30,
+}: {
+  size?: number;
+  color?: string;
+  angle?: number;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size * 1.4}
+      viewBox="0 0 16 22"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{
+        display: "block",
+        transform: `rotate(${angle}deg)`,
+        opacity: 0.65,
+        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.05))",
+      }}
+    >
+      <path
+        d="M8 0 C13 5 16 13 14 18 C12 22 4 22 2 18 C0 13 3 5 8 0Z"
+        fill={color}
+      />
     </svg>
   );
 }
@@ -219,64 +264,76 @@ export function StorySection({
         position: "relative",
         width: "100%",
         overflow: "hidden",
-        background: "linear-gradient(180deg, #FFFDF0 0%, #FFFBE6 50%, #FFF8E7 100%)",
-        borderTop: "1px solid rgba(255,219,88,0.4)",
+        background: "linear-gradient(180deg, #FFFDF8 0%, #FAF6EB 50%, #F5EEDC 100%)",
+        borderTop: "1px solid rgba(216,188,109,0.35)",
         paddingTop: 36,
-        paddingBottom: 44,
+        paddingBottom: 48,
       }}
     >
-      {/* ── Bright & Vivid Onam Background Motifs ─────────────────────────── */}
-
-      {/* RIGHT SIDE: Tall graceful Lotus Vine (matching user screenshot) */}
-      <div style={{ position: "absolute", top: 20, right: -10, zIndex: 1, pointerEvents: "none" }}>
-        <LotusVineBranch height={380} />
+      {/* ── Elegant Kasavu Pookalam Mandala Corners ───────────────────────── */}
+      <div style={{ position: "absolute", top: -20, left: -20, zIndex: 1, pointerEvents: "none" }}>
+        <CornerPookalamMandala size={200} />
+      </div>
+      <div style={{ position: "absolute", top: -20, right: -20, zIndex: 1, pointerEvents: "none" }}>
+        <CornerPookalamMandala size={200} flip />
+      </div>
+      <div style={{ position: "absolute", bottom: -20, left: -20, zIndex: 1, pointerEvents: "none" }}>
+        <CornerPookalamMandala size={180} bottom />
+      </div>
+      <div style={{ position: "absolute", bottom: -20, right: -20, zIndex: 1, pointerEvents: "none" }}>
+        <CornerPookalamMandala size={180} flip bottom />
       </div>
 
-      {/* LEFT SIDE: Mirrored Lotus Vine */}
-      <div style={{ position: "absolute", top: 40, left: -10, zIndex: 1, pointerEvents: "none" }}>
-        <LotusVineBranch height={340} flip />
+      {/* ── Tasteful Scattered Onam Flowers (Marigold, Jasmine & Soft Petals) ── */}
+
+      {/* Top Margin Flowers */}
+      <div style={{ position: "absolute", top: 22, left: 140, zIndex: 1, pointerEvents: "none" }}>
+        <MarigoldFlower size={30} color="#F59E0B" innerColor="#D97706" />
+      </div>
+      <div style={{ position: "absolute", top: 40, left: 190, zIndex: 1, pointerEvents: "none" }}>
+        <SoftPetal size={16} color="#F472B6" angle={-25} />
+      </div>
+      <div style={{ position: "absolute", top: 20, right: 140, zIndex: 1, pointerEvents: "none" }}>
+        <JasmineCluster size={26} />
+      </div>
+      <div style={{ position: "absolute", top: 48, right: 190, zIndex: 1, pointerEvents: "none" }}>
+        <SoftPetal size={15} color="#F59E0B" angle={40} />
       </div>
 
-      {/* TOP SCATTERED FLOWERS (Bright Pink & Golden Yellow) */}
-      <div style={{ position: "absolute", top: 18, left: 90, zIndex: 1, pointerEvents: "none" }}>
-        <BrightFlower size={28} color="#FF2D78" centerColor="#FFD600" />
+      {/* Left Margin Flowers */}
+      <div style={{ position: "absolute", top: "35%", left: 24, zIndex: 1, pointerEvents: "none" }}>
+        <MarigoldFlower size={32} color="#FBBF24" innerColor="#F59E0B" />
       </div>
-      <div style={{ position: "absolute", top: 60, left: 140, zIndex: 1, pointerEvents: "none" }}>
-        <BrightStar size={20} color="#FFB800" />
+      <div style={{ position: "absolute", top: "45%", left: 50, zIndex: 1, pointerEvents: "none" }}>
+        <JasmineCluster size={24} />
       </div>
-      <div style={{ position: "absolute", top: 22, right: 100, zIndex: 1, pointerEvents: "none" }}>
-        <BrightFlower size={26} color="#FFC107" centerColor="#E91E63" />
-      </div>
-      <div style={{ position: "absolute", top: 75, right: 135, zIndex: 1, pointerEvents: "none" }}>
-        <BrightStar size={22} color="#FF2D78" />
+      <div style={{ position: "absolute", top: "58%", left: 28, zIndex: 1, pointerEvents: "none" }}>
+        <SoftPetal size={18} color="#9FB873" angle={-15} />
       </div>
 
-      {/* MIDDLE SCATTERED FLOWERS */}
-      <div style={{ position: "absolute", top: "45%", left: 24, zIndex: 1, pointerEvents: "none" }}>
-        <BrightFlower size={30} color="#FFB800" centerColor="#D81B60" />
+      {/* Right Margin Flowers */}
+      <div style={{ position: "absolute", top: "35%", right: 26, zIndex: 1, pointerEvents: "none" }}>
+        <MarigoldFlower size={32} color="#F59E0B" innerColor="#D97706" />
       </div>
-      <div style={{ position: "absolute", top: "52%", right: 28, zIndex: 1, pointerEvents: "none" }}>
-        <BrightFlower size={32} color="#FF2D78" centerColor="#FFD600" />
+      <div style={{ position: "absolute", top: "48%", right: 48, zIndex: 1, pointerEvents: "none" }}>
+        <SoftPetal size={18} color="#F472B6" angle={60} />
       </div>
-      <div style={{ position: "absolute", top: "60%", left: 55, zIndex: 1, pointerEvents: "none" }}>
-        <BrightStar size={18} color="#FFB300" />
-      </div>
-
-      {/* BOTTOM SCATTERED FLOWERS */}
-      <div style={{ position: "absolute", bottom: 25, left: 30, zIndex: 1, pointerEvents: "none" }}>
-        <BrightFlower size={34} color="#FF2D78" centerColor="#FFD600" />
-      </div>
-      <div style={{ position: "absolute", bottom: 40, left: 90, zIndex: 1, pointerEvents: "none" }}>
-        <BrightStar size={20} color="#FFB300" />
-      </div>
-      <div style={{ position: "absolute", bottom: 20, right: 35, zIndex: 1, pointerEvents: "none" }}>
-        <BrightFlower size={32} color="#FFB800" centerColor="#E91E63" />
-      </div>
-      <div style={{ position: "absolute", bottom: 50, right: 90, zIndex: 1, pointerEvents: "none" }}>
-        <BrightStar size={18} color="#FF2D78" />
+      <div style={{ position: "absolute", top: "60%", right: 28, zIndex: 1, pointerEvents: "none" }}>
+        <JasmineCluster size={24} />
       </div>
 
-      {/* ── Content ──────────────────────────────────────────────────────────── */}
+      {/* Bottom Margin Flowers */}
+      <div style={{ position: "absolute", bottom: 25, left: 120, zIndex: 1, pointerEvents: "none" }}>
+        <SoftPetal size={16} color="#F59E0B" angle={-50} />
+      </div>
+      <div style={{ position: "absolute", bottom: 18, left: 165, zIndex: 1, pointerEvents: "none" }}>
+        <JasmineCluster size={26} />
+      </div>
+      <div style={{ position: "absolute", bottom: 20, right: 140, zIndex: 1, pointerEvents: "none" }}>
+        <MarigoldFlower size={28} color="#FBBF24" innerColor="#F59E0B" />
+      </div>
+
+      {/* ── Story Section Content ────────────────────────────────────────── */}
       <div style={{ position: "relative", zIndex: 10, maxWidth: 512, margin: "0 auto", padding: "0 16px", textAlign: "center" }}>
 
         {/* Toast */}
@@ -288,14 +345,14 @@ export function StorySection({
               left: "50%",
               transform: "translateX(-50%)",
               zIndex: 9999,
-              background: "linear-gradient(135deg,#1a1a2e 0%,#16213e 100%)",
-              color: "#FFDB58",
-              border: "1px solid rgba(255,219,88,0.35)",
+              background: "linear-gradient(135deg, #1C1917 0%, #292524 100%)",
+              color: "#FAF5E8",
+              border: "1px solid rgba(216,188,109,0.50)",
               fontSize: 13,
               fontWeight: 600,
               padding: "10px 20px",
               borderRadius: 14,
-              boxShadow: "0 8px 32px rgba(0,0,0,0.45)",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.35)",
               display: "flex",
               alignItems: "center",
               gap: 8,
@@ -303,15 +360,15 @@ export function StorySection({
               animation: "toastSlideUp 0.3s ease",
             }}
           >
-            <span>ℹ️</span>
+            <span>✨</span>
             <span>{toastMessage}</span>
           </div>
         )}
 
-        <h2 style={{ fontSize: 21, fontWeight: 800, color: "#1f2937", marginBottom: 4, letterSpacing: "-0.02em" }}>
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C2208", marginBottom: 4, letterSpacing: "-0.02em" }}>
           Instagram Story Preview
         </h2>
-        <p style={{ fontSize: 12, color: "#6b7280", marginBottom: 22 }}>
+        <p style={{ fontSize: 12.5, color: "#786538", marginBottom: 22 }}>
           Capture your styled 9:16 Onam Story ready for Instagram
         </p>
 

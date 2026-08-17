@@ -10,29 +10,34 @@ export interface ShareResult {
  * Internal helper: capture the story DOM element at 3× resolution.
  *
  * Key options:
- *  - scale: 3        → high-res output
- *  - useCORS: true   → allow external images served with CORS headers
- *  - allowTaint: true → allow data-URL images (our previewUrl is always base64)
- *  - foreignObjectRendering: false → more reliable cross-browser
- *  - backgroundColor: null → preserve transparent / template background
+ *  - scale: 3        → Crisp high-res 1020x1812 output from 340x604
+ *  - useCORS: true   → allow external images
+ *  - allowTaint: true → allow base64 data-URL images
+ *  - backgroundColor: null → preserve transparent / card background
+ *  - scrollX: 0, scrollY: 0 → avoid window scroll shifting
  */
 async function captureStoryCanvas(el: HTMLElement): Promise<HTMLCanvasElement> {
+  // Ensure fonts are ready before snapshotting
+  if (typeof document !== "undefined" && "fonts" in document) {
+    await document.fonts.ready;
+  }
+
   return html2canvas(el, {
     scale: 3,
     useCORS: true,
     allowTaint: true,
     backgroundColor: null,
-    foreignObjectRendering: false,
     logging: false,
     imageTimeout: 15000,
-    // Snapshot the element at its own size so nothing is cropped
-    width: el.offsetWidth,
-    height: el.offsetHeight,
+    scrollX: 0,
+    scrollY: 0,
+    width: el.offsetWidth || 340,
+    height: el.offsetHeight || 604,
   });
 }
 
 /**
- * Trigger a PNG download of the story card.
+ * Trigger a high-res PNG download of the story card.
  * Returns true on success, false on failure.
  */
 export async function exportStory(
@@ -61,7 +66,7 @@ export async function exportStory(
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             resolve(true);
           } else {
-            // Safari / older browsers: fall back to data URL
+            // Fallback for environments where toBlob returns null
             const dataUrl = canvas.toDataURL("image/png");
             const a = document.createElement("a");
             a.href = dataUrl;
@@ -82,7 +87,7 @@ export async function exportStory(
 }
 
 /**
- * Share the story image via the Web Share API (files) when supported,
+ * Share the story image via Web Share API (files) when supported,
  * or fall back to triggering a download on desktop.
  */
 export async function shareStory(
@@ -102,7 +107,6 @@ export async function shareStory(
 
     return new Promise((resolve) => {
       canvas.toBlob(async (blob) => {
-        // ── No blob? Fall back to data URL download ────────────────────────
         if (!blob) {
           try {
             const dataUrl = canvas.toDataURL("image/png");
@@ -129,7 +133,7 @@ export async function shareStory(
 
         const file = new File([blob], filename, { type: "image/png" });
 
-        // ── Native Web Share API (mobile / Chrome 93+) ─────────────────────
+        // Native Web Share API (mobile devices)
         if (
           typeof navigator !== "undefined" &&
           navigator.share &&
@@ -160,7 +164,7 @@ export async function shareStory(
           }
         }
 
-        // ── Desktop fallback: trigger download + toast instruction ──────────
+        // Desktop fallback: Trigger download + helpful toast
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
