@@ -3,9 +3,6 @@
 import React, { useState } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import PhotoUploader from "@/components/PhotoUploader";
-import PhotoPreview from "@/components/PhotoPreview";
-import ModeSelector from "@/components/ModeSelector";
 import LoadingState from "@/components/LoadingState";
 import ResultSection from "@/components/ResultSection";
 import StorySection from "@/components/StorySection";
@@ -116,27 +113,14 @@ export default function Home() {
         <Header />
 
         {/* 2. Hero */}
-        <Hero />
-
-        {/* 3. PhotoUploader / 4. PhotoPreview */}
-        {!state.previewUrl ? (
-          <PhotoUploader onPhotoSelect={handlePhotoSelect} />
-        ) : (
-          <PhotoPreview
-            previewUrl={state.previewUrl}
-            onChangePhoto={handleRemovePhoto}
-            onRemovePhoto={handleRemovePhoto}
-          />
-        )}
-
-        {/* 5. ModeSelector */}
-        {state.previewUrl && (
-          <ModeSelector
-            selectedMode={state.mode}
-            loading={state.loading}
-            onSelectMode={handleSelectMode}
-          />
-        )}
+        <Hero
+          previewUrl={state.previewUrl}
+          loading={state.loading}
+          selectedMode={state.mode}
+          onPhotoSelect={handlePhotoSelect}
+          onChangePhoto={handleRemovePhoto}
+          onSelectMode={handleSelectMode}
+        />
 
         {/* 6. LoadingState */}
         {state.loading && <LoadingState mode={state.mode} />}
