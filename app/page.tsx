@@ -60,8 +60,16 @@ export default function Home() {
     }));
 
     try {
-      // Call placeholder API route
-      const response = await fetch(`/api/${mode}`, { method: "POST" });
+      const formData = new FormData();
+      if (state.image) {
+        formData.append("image", state.image);
+      }
+
+      // Call API route
+      const response = await fetch(`/api/${mode}`, { 
+        method: "POST",
+        body: formData
+      });
       const data = await response.json();
 
       setState((prev) => ({
