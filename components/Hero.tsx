@@ -22,6 +22,7 @@ export default function Hero({
 }: HeroProps) {
   const [showIntro, setShowIntro] = useState(true);
   const [introClosing, setIntroClosing] = useState(false);
+  const [changingPhoto, setChangingPhoto] = useState(false);
 
   useEffect(() => {
     const closeTimer = setTimeout(() => {
@@ -37,6 +38,15 @@ export default function Hero({
       clearTimeout(hideTimer);
     };
   }, []);
+
+  const handleChangePhoto = () => {
+  setChangingPhoto(true);
+
+  setTimeout(() => {
+    onChangePhoto();
+    setChangingPhoto(false);
+  }, 350);
+};
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -151,52 +161,41 @@ export default function Hero({
           {/* IEDC */}
 
           <div className="flex animate-[fadeDown_0.7s_ease-out] items-center justify-center">
-          <img
-            src="logo/iedc_onam.png"
-            alt="IEDC RIT Kottayam"
-            className="h-16 w-auto object-contain sm:h-20"
-          />
         </div>
 
           {/* Badge */}
 
-          <div className="mt-10 flex animate-[fadeUp_0.8s_ease-out] items-center gap-2 rounded-full border border-[#E1C66F] bg-white/80 px-4 py-2 text-xs font-semibold text-[#735B1C] shadow-sm">
-            <span className="animate-pulse">🌼</span>
-            ONAM UNFILTERED
-            <span className="animate-pulse">🌼</span>
-          </div>
 
           {/* Heading */}
 
-          <h1 className="mt-7 animate-[heroTitle_1s_ease-out] font-serif text-[3.5rem] font-black leading-[0.88] tracking-tight sm:text-7xl md:text-8xl">
-            <span className="block text-[#D29D27]">
-              ONAM
-            </span>
+         <h1 className="mt-7 animate-[heroTitle_1s_ease-out] font-serif font-black leading-[0.85] tracking-[-0.04em]">
+          <span className="block text-[3.5rem] text-[#D29D27] sm:text-7xl md:text-8xl">
+            ONAM
+          </span>
 
-            <span className="block text-[#174D39]">
-              UNFILTERED
-            </span>
-          </h1>
+          <span className="block text-[2.8rem] text-[#174D39] sm:text-6xl md:text-8xl">
+            UNFILTERED
+          </span>
+        </h1>
 
           {/* Subtitle */}
 
-          <p className="mt-7 max-w-xl animate-[fadeUp_1.2s_ease-out] text-base leading-relaxed text-[#657269] sm:text-lg">
+          <p className="mt-7 max-w-[340px] animate-[fadeUp_1.2s_ease-out] px-2 text-center text-base leading-relaxed text-[#657269] sm:max-w-xl sm:text-lg">
             Your Onam look.
             <br />
 
             <span className="font-semibold text-[#174D39]">
-              Come for the compliments. Stay for the roast. 🔥
+              Come for the compliments.
+              <br className="sm:hidden" /> Stay for the roast. 🔥
             </span>
           </p>
 
           {/* ================= UPLOAD ================= */}
 
-          <div className="mt-9 w-full max-w-xl animate-[uploadIn_1.3s_ease-out]">
-
-            {!previewUrl ? (
+            <div className="mt-8 w-full max-w-[92vw] transition-all duration-500 sm:mt-9 sm:max-w-xl">            {!previewUrl ? (
               <label
                 htmlFor="hero-photo-upload"
-                className="group relative flex min-h-[270px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[32px] border-2 border-dashed border-[#D9BD68] bg-white/80 px-6 shadow-[0_20px_60px_rgba(34,70,50,0.08)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#B98B20] hover:bg-white hover:shadow-[0_25px_70px_rgba(34,70,50,0.15)]"
+                className="group relative flex min-h-[240px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[28px] border-2 border-dashed border-[#D9BD68] bg-white/80 px-5 shadow-[0_20px_60px_rgba(34,70,50,0.08)] backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:border-[#C18E20] hover:bg-[#FFFDF5] hover:shadow-[0_25px_70px_rgba(34,70,50,0.15)] active:scale-[0.99] sm:min-h-[270px] sm:rounded-[32px] sm:px-6"
               >
                 <span className="absolute right-8 top-6 animate-[flowerFloat_3s_ease-in-out_infinite] text-xl opacity-70">
                   🌼
@@ -206,7 +205,7 @@ export default function Hero({
                   🌸
                 </span>
 
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F8E9B0] text-4xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F8E9B0] text-4xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-[#F3D978]">
                   📸
                 </div>
 
@@ -218,7 +217,7 @@ export default function Hero({
                   Drop a photo or choose one from your device
                 </p>
 
-                <div className="mt-5 rounded-full bg-[#174D39] px-7 py-3 text-sm font-bold text-white shadow-md transition-all group-hover:scale-105">
+                <div className="mt-5 rounded-full bg-[#174D39] px-7 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 group-hover:bg-[#D29D27] group-hover:shadow-lg">
                   Choose Photo
                 </div>
 
@@ -243,7 +242,7 @@ export default function Hero({
                   <img
                     src={previewUrl}
                     alt="Uploaded Onam photo"
-                    className="max-h-[430px] w-full rounded-[24px] object-cover"
+                    className="max-h-[430px] w-full rounded-[24px] object-cover transition-transform duration-700 hover:scale-[1.02]"
                   />
 
                   <div className="absolute left-7 top-7 animate-[fadeUp_0.5s_ease-out] rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-[#174D39] shadow-md">
@@ -253,9 +252,14 @@ export default function Hero({
 
                 <button
                   type="button"
-                  onClick={onChangePhoto}
-                  className="mt-4 text-sm font-semibold text-[#6E7B72] underline underline-offset-4 transition-colors hover:text-[#174D39]"
+                  onClick={handleChangePhoto}
+                  disabled={changingPhoto}
+                  className="group/change mt-4 inline-flex items-center gap-2 rounded-full border border-[#D9BD68] bg-white px-5 py-2.5 text-sm font-semibold text-[#5F6F65] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#174D39] hover:bg-[#174D39] hover:text-white hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
                 >
+                  <span className="transition-transform duration-300 group-hover/change:-rotate-12">
+                    ↻
+                  </span>
+
                   Change Photo
                 </button>
 
